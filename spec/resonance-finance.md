@@ -1,0 +1,43 @@
+# Resonance Creator Finance — MVP specification
+
+Status: proposed; no deployment or implementation claim. Target: Cardano Preprod only.
+
+## Actors and scope
+
+- Sponsor: funds an ADA-denominated creator campaign from their own wallet.
+- Creator: designated beneficiary of a fixed linear vesting schedule.
+- Buyer: purchases an original composition license (separate later milestone).
+- Operator: manages the application and existing Settings instance; has no implied right to withdraw campaign funds.
+
+## Campaign V1 — official linear vesting candidate
+
+Use the installed ContractsLibrary version if its ABI and security constraints match this specification. Otherwise review an explicit, tested version migration. Do not silently upgrade. Confirm the exact installed lock/claim/recovery API before wiring transactions.
+
+Each campaign has an immutable beneficiary, locker, positive ADA principal in integer lovelace, start and end timestamps, and a disclosed recovery timestamp strictly after the end if supported/required by the chosen validator. Campaign identifiers and transaction references are recorded separately from wallet secrets. Chain time and the validator's validity-range rules govern actual availability; UI estimates are not authorization.
+
+The sponsor signs funding; the creator signs claims; recovery is restricted to the authorized locker and only under the deployed validator's recovery conditions. Partial claims must preserve the contract's required continuation and remaining principal. Never advertise an unconditional no-recovery schedule if the underlying contract permits recovery. Fees and minimum UTxO requirements must be displayed separately. No mainnet funds during the hackathon.
+
+## Licensing V1 — later independent operation
+
+A buyer pays the quoted ADA price; the transaction must enforce the required payouts and delivery of an on-chain receipt if implemented. Payment splits use integer lovelace with a deterministic remainder rule and sum exactly to the price. A receipt identifies the work digest and license terms; it does not establish copyright ownership or guarantee availability of external audio. Prevent double satisfaction and unauthorized cancellation; explicitly define repeat-sale semantics before implementation.
+
+## Separation and Settings
+
+R-Credits are nontransferable off-chain cosmetic credits, never convertible to ADA or earned as monetary rewards for ads. Staking is independent. Existing Settings is preserved; no claim that it controls an upstream vesting validator unless composition is implemented and tested. Do not introduce an admin withdrawal path or a pause that silently prevents recovery of user funds.
+
+## Acceptance tests (required before Preprod)
+
+- Valid campaign funding and beneficiary claim; before start, partial, final and repeated claims.
+- Reject wrong signer, excessive claim, malformed continuation, replay and unauthorized/premature recovery.
+- Verify the exact boundary and rounding semantics against the chosen library version; test min-UTxO and fee treatment.
+- Recovery after the documented deadline, if supported, must follow the validator's rules.
+- Confirm real Devnet transactions, then Preprod transaction IDs and deployed script addresses; distinguish unit tests from E2E.
+- Keep the original scaffold tests until replacement coverage is implemented. No skipped E2E accepted as evidence.
+
+## Architecture
+
+Preserve AGENTS.md: CIP-57 blueprint for project-owned validators, package-provided scripts for official library contracts where applicable, shared root .env connection seam, wallet secrets untracked. No new dependency without review. Update this spec to match actual tested behavior before release.
+
+## P1.4 — Funding adapter (implementation candidate)
+
+The adapter creates an ADA-only datum with key credentials, estimates cumulative vested principal using the SDK's `vestedQuantity`, and prepares the official `lockParts` output with an explicit min-UTxO floor. It does not sign, submit, verify provider network, or implement claims or recovery. The caller must calculate current minimum UTxO and fees and enforce Preprod before signing; network ID 0 alone also covers Preview. Estimates are not available balances. On-chain funding, claims, recovery, duplicate campaign handling and E2E remain unverified. No production readiness claim.
