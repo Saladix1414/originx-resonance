@@ -1,0 +1,21 @@
+{
+  "schema": "originx.resonance.verification-report.v1",
+  "checkedAt": "2026-12-11T21:47:22.855Z",
+  "certificateSha256": "59e05e330f6793aeff68db37021e363fcbb57a7da604ed01c3397e4659e2c72d",
+  "audioSha256": "fd5eb8ab413265071c2df7a414197f648c292587f40c6d70ce70cd1192a8b0be",
+  "projectSha256": "e5f65e6f0f1d2a5e8c62f59ecb67e647055b92ae5ac1d9cfbf37eb71b4b49bff",
+  "creatorDeclared": "OriginX Resonance",
+  "licenseDeclared": "all-rights-reserved",
+  "certificateIntegrity": "verified",
+  "signature": "verified",
+  "paymentAddress": "005ff1c9fb9eea35837f0f90bfbafbb572ba8239673a5b671a7059fd4b62a445a3339ae8a187bb7bdeaa510f84c128c140335abc6accde8bcd",
+  "audio": "verified",
+  "blockchain": {
+    "network": "preprod",
+    "source": "Koios indexer",
+    "state": "observed",
+    "hash": "936876885e1b6c78773f607d25aa050dda30f5bc135e0f0f23d7207481dddd21",
+    "confirmations": 5
+  },
+  "limitation": "Local report; not a signed attestation, legal authorship proof or independent consensus proof."
+}

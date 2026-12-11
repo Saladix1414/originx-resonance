@@ -1,3 +1,4 @@
+import {useLocalKoios,localKoiosRead} from './koios-local.ts';
 import {canonical,sha256,MAX_CERT} from './resonance-proof.ts';
 import {verifyIdentity,type SignedCertificate} from './creator-identity.ts';
 export const ANCHOR_LABEL=1328124248; // application-specific demo label; not a registered CIP
@@ -29,6 +30,7 @@ export function checkObserved(hash:string,expected:Commitment,metadata:unknown,s
  return {hash,confirmations:count};
 }
 export async function koios(path:'genesis'|'tx_metadata'|'tx_status',hash?:string){
+ if(useLocalKoios())return localKoiosRead(path,path==='genesis'?[]:[txHash(hash)]);
  const res=await fetch(`${KOIOS}/${path}`,{method:path==='genesis'?'GET':'POST',headers:path==='genesis'?{accept:'application/json'}:{accept:'application/json','content-type':'application/json'},...(path==='genesis'?{}:{body:JSON.stringify({_tx_hashes:[txHash(hash)]})}),signal:AbortSignal.timeout(20000),redirect:'error',cache:'no-store'});
  if(!res.ok)throw Error(`Preprod provider HTTP ${res.status}`);return res.json() as Promise<unknown>;
 }
