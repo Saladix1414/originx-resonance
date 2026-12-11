@@ -1,6 +1,7 @@
 import {DnaStep} from './dna-workflow';
 import {ProofExplorer} from './proof-explorer-panel';
-import {useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
+import {assertSameCommitment,withAnchorLock} from './anchor-safety';
 import {MAX_CERT} from './resonance-proof';
 import type {SignedCertificate} from './creator-identity';
 import {anchorCommitment,attemptKey,observe,txHash,ANCHOR_LABEL,type Commitment} from './cardano-anchor-model';
@@ -14,12 +15,25 @@ export function CardanoAnchorPanel({signed,es}:{signed:SignedCertificate|null;es
  const tr=(en:string,spa:string)=>es?spa:en;
  const [file,setFile]=useState<File|null>(null),[available,setAvailable]=useState<ReturnType<typeof wallets>>([]),[choice,setChoice]=useState(''),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[commitment,setCommitment]=useState<Commitment|null>(null),[draft,setDraft]=useState<Draft|null>(null),[hash,setHash]=useState(''),[seen,setSeen]=useState<{hash:string;confirmations:number}|null>(null);
  const lock=useRef(false);
+ const latestSigned=useRef(signed);latestSigned.current=signed;
+ useEffect(()=>{if(!file){setCommitment(null);setDraft(null);setHash('');setSeen(null);setNotice('');}},[signed,file]);
  function reset(){setCommitment(null);setDraft(null);setHash('');setSeen(null);setNotice('');}
  async function run(fn:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(true);setNotice('');try{await fn()}catch(e){setNotice(tr('Error: ','Error: ')+(e instanceof Error?e.message:String(e)))}finally{lock.current=false;setBusy(false)}}
- async function getSigned(){if(file&&file.size>MAX_CERT+65536)throw Error('Signed certificate too large');const raw=file?JSON.parse(await file.text()):signed;if(!raw)throw Error('Generate or import a signed certificate first');return raw as SignedCertificate;}
+ async function getSigned(){if(file&&file.size>MAX_CERT+65536)throw Error('Signed certificate too large');const raw=file?JSON.parse(await file.text()):latestSigned.current;if(!raw)throw Error('Generate or import a signed certificate first');return raw as SignedCertificate;}
  async function inspect(){setDraft(null);setSeen(null);const c=await anchorCommitment(await getSigned());setCommitment(c);const old=localStorage.getItem(attemptKey(c.envelope));setHash(old?txHash(old):'');setNotice(old?tr('Previous submission attempt found. Verify the same transaction; do not rebuild.','Intento anterior encontrado. Verificá la misma transacción; no reconstruyas.'):tr('Signed certificate verified locally. Only digests will be published.','Certificado firmado verificado localmente. Solo se publicarán hashes.'));}
- async function build(){setDraft(null);setSeen(null);const raw=await getSigned(),c=await anchorCommitment(raw);setCommitment(c);const old=localStorage.getItem(attemptKey(c.envelope));if(old){setHash(txHash(old));throw Error('Previous submission attempt exists; verify its hash instead');}const p=available.find(v=>v.id===choice);if(!p)throw Error('Select a CIP-30 wallet');const api=await p.provider.enable();const mesh=await import('./cardano-anchor-mesh');const d=await mesh.prepareAnchor(api,raw);setDraft(d);setHash(d.hash);setNotice(tr('Unsigned draft ready. Review fee and destination.','Borrador sin firmar listo. Revisá comisión y destino.'));}
- async function submit(){if(!draft)return;const d=draft,key=attemptKey(d.expected.envelope);if(localStorage.getItem(key))throw Error('Submission already attempted; verify the original hash');let marked=false;try{await d.signAndSubmit(()=>{if(localStorage.getItem(key))throw Error('Submission already attempted');localStorage.setItem(key,d.hash);marked=true;});setDraft(null);setNotice(tr('Submitted, not confirmed. Check Preprod.','Enviada, todavía sin confirmar. Consultá Preprod.'));}catch(e){if(marked){setDraft(null);throw Error('Submission outcome unknown. Check the saved hash before any new attempt.');}throw e;}}
+ async function build(){setDraft(null);setSeen(null);const raw=await getSigned(),c=await anchorCommitment(raw);setCommitment(c);const old=localStorage.getItem(attemptKey(c.envelope));if(old){setHash(txHash(old));throw Error('Previous submission attempt exists; verify its hash instead');}const p=available.find(v=>v.id===choice);if(!p)throw Error('Select a CIP-30 wallet');const api=await p.provider.enable();const mesh=await import('./cardano-anchor-mesh');const d=await mesh.prepareAnchor(api,raw);assertSameCommitment(d.expected,await anchorCommitment(await getSigned()));setDraft(d);setHash(d.hash);setNotice(tr('Unsigned draft ready. Review fee and destination.','Borrador sin firmar listo. Revisá comisión y destino.'));}
+ async function submit(){if(!draft)return;const d=draft,key=attemptKey(d.expected.envelope);
+  await withAnchorLock(navigator.locks,d.expected.envelope,async()=>{
+   const source=latestSigned.current;
+   assertSameCommitment(d.expected,await anchorCommitment(await getSigned()));
+   if(localStorage.getItem(key))throw Error('Submission already attempted; verify the original hash');
+   let marked=false;try{await d.signAndSubmit(()=>{
+    if(!file&&latestSigned.current!==source)throw Error('Certificate changed during wallet approval; submission cancelled');
+    if(localStorage.getItem(key))throw Error('Submission already attempted');localStorage.setItem(key,d.hash);marked=true;
+   });setDraft(null);setNotice(tr('Submitted, not confirmed. Check Preprod.','Enviada, todavía sin confirmar. Consultá Preprod.'));
+   }catch(e){if(marked){setDraft(null);throw Error('Submission outcome unknown. Check the saved hash before any new attempt.');}throw e;}
+  });
+ }
  async function verify(){setSeen(null);const c=await anchorCommitment(await getSigned());setCommitment(c);const id=txHash(hash.trim().toLowerCase());const result=await observe(id,c);setSeen(result);setNotice(!result?tr('Not indexed yet, or transaction not found. No confirmation claimed.','Aún no indexada o transacción inexistente. Sin confirmación.'):result.confirmations>0?tr('Matching anchor observed on Preprod.','Anclaje coincidente observado en Preprod.'):tr('Metadata found, awaiting confirmations.','Metadata encontrada, esperando confirmaciones.'));}
  return <><DnaStep id="anchor" note={seen?tr('Metadata matched','Metadata coincidente'):draft?tr('Draft ready','Borrador listo'):undefined}><section className="ox-anchor" aria-busy={busy}><p>{tr('Publish only cryptographic digests. Test ADA fees apply. No minting or third-party payment.','Publicá solo huellas criptográficas. Se cobra una comisión en ADA de prueba. Sin acuñación ni pago a terceros.')}</p>
  <label>{tr('Signed certificate JSON (optional if signed above)','Certificado JSON firmado (opcional si firmaste arriba)')}<input type="file" accept=".json,application/json" disabled={busy} onChange={e=>{setFile(e.target.files?.[0]??null);reset()}}/></label>

@@ -1,0 +1,3 @@
+# Creator Licensing — local draft v1
+
+Market imports a signed Studio certificate and exact WAV, revalidates both and optionally observes a matching anchor via Koios Preprod. Draft export contains declared license, payment address and cryptographic commitments, not WAV or project. Offer fields are unsigned; no listing is published and no payment, copyright assignment or license grant occurs. An existing open license is not revoked or changed; this MVP omits proposed price for CC0/CC BY (a UI choice, not a legal restriction on commercial distribution). Test ADA quote for reserved-rights drafts only, exact lovelace string. Keep the signed proof and audio separately. No claims of authorship or independent consensus verification.
