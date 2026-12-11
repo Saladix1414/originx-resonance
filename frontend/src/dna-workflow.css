@@ -14,3 +14,50 @@
 @media(max-width:530px){.dna-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.oxs .ox-proof .dna-shortcut{justify-content:flex-start;padding:8px 10px}.dna-card-heading .dna-tag{margin-left:50px}.dna-header .dna-tag{margin-left:56px}.oxs .ox-proof .dna-card-heading{column-gap:8px;row-gap:5px}.oxs .ox-proof .dna-body .ox-proof-grid{grid-template-columns:1fr}}
 @media(min-width:900px){.oxs .ox-proof .dna-card{padding:13px}.dna-step{grid-template-columns:30px minmax(0,1fr);gap:10px}.dna-index{width:30px;height:30px}.dna-step:not(:last-of-type)::before{left:14px}.dna-card-heading .dna-tag{margin-left:auto}.dna-card-heading{flex-wrap:nowrap}.dna-card-copy{flex:1}.dna-expand{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.dna-workflow *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* P3.0B.2 — compact, stage-specific workflow; existing panel controls remain intact. */
+.oxs .ox-proof .dna-workflow{gap:8px}
+.oxs .ox-proof .dna-header{padding:8px 3px 10px;gap:9px;flex-wrap:nowrap}
+.dna-workflow .dna-emblem{width:40px;height:40px;border-radius:11px}
+.oxs .ox-proof .dna-title h2{font-size:clamp(1.05rem,4.4vw,1.55rem);line-height:1.15}
+.oxs .ox-proof .dna-title p{font-size:.76rem;line-height:1.35;margin:0}
+.dna-workflow [data-step=create]{--stage:#36cfe9;--stage-rgb:54,207,233}
+.dna-workflow [data-step=files]{--stage:#b68af5;--stage-rgb:182,138,245}
+.dna-workflow [data-step=sign]{--stage:#ec75cf;--stage-rgb:236,117,207}
+.dna-workflow [data-step=anchor]{--stage:#46d6be;--stage-rgb:70,214,190}
+.dna-workflow [data-step=explorer]{--stage:#edbc6f;--stage-rgb:237,188,111}
+.dna-workflow [data-step]{--stage-ink:color-mix(in srgb,var(--stage) 54%,var(--dna-text));--stage-edge:color-mix(in srgb,var(--stage) 62%,var(--dna-edge))}
+.dna-route{display:grid;gap:5px;min-width:0}
+.oxs .ox-proof .dna-route>p{font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:var(--dna-sub);margin:0 3px}
+.oxs .ox-proof .dna-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.oxs .ox-proof .dna-shortcut{justify-content:center;text-align:center;min-height:44px;padding:6px 4px;border-color:var(--stage-edge);background:linear-gradient(135deg,color-mix(in srgb,var(--stage) 12%,var(--dna-panel)),var(--dna-panel));font-size:.75rem;color:var(--dna-text)}
+.oxs .ox-proof .dna-shortcut svg{color:var(--stage-ink);width:17px;height:17px}
+.oxs .ox-proof .dna-shortcut[aria-expanded=true]{border-color:var(--stage);box-shadow:0 0 10px rgba(var(--stage-rgb),.19)}
+.oxs .ox-proof .dna-guide{font-size:.73rem;margin:0;padding:2px 3px 4px;line-height:1.35}
+.dna-workflow .dna-steps{gap:7px}
+.dna-workflow .dna-step{grid-template-columns:22px minmax(0,1fr);gap:6px;scroll-margin-top:16px;scroll-margin-bottom:145px}
+.dna-workflow .dna-index{width:22px;height:22px;margin-top:10px;border-color:var(--stage-edge);color:var(--stage-ink);background:color-mix(in srgb,var(--stage) 10%,var(--dna-panel));box-shadow:0 0 9px rgba(var(--stage-rgb),.2)}
+.dna-workflow .dna-step:not(:last-of-type)::before{left:10px;top:34px;bottom:-7px;border:0;width:1px;background:linear-gradient(var(--stage-edge),var(--dna-edge));opacity:.7}
+.oxs .ox-proof .dna-workflow .dna-card{position:relative;isolation:isolate;overflow:hidden;padding:8px;gap:6px;border-color:var(--stage-edge);border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--stage) 10%,var(--dna-panel)),var(--dna-panel) 68%);box-shadow:inset 0 1px 0 rgba(var(--stage-rgb),.17)}
+.oxs .ox-proof .dna-workflow .dna-step[data-open=true] .dna-card{border-color:var(--stage);box-shadow:0 0 12px rgba(var(--stage-rgb),.12)}
+.oxs .ox-proof .dna-workflow .dna-card-heading{display:grid;grid-template-columns:34px minmax(0,1fr);gap:7px;align-items:center;min-width:0}
+.dna-workflow .dna-step-icon{width:34px;height:34px;border-radius:9px;border-color:var(--stage-edge);color:var(--stage-ink);background:linear-gradient(145deg,color-mix(in srgb,var(--stage) 17%,var(--dna-panel)),var(--dna-panel));box-shadow:inset 0 0 10px rgba(var(--stage-rgb),.12)}
+.dna-workflow .dna-step-icon svg{width:20px;height:20px}
+.dna-card-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 6px;min-width:0}
+.oxs .ox-proof .dna-workflow .dna-card-copy h3{font-size:clamp(.92rem,3.6vw,1.12rem);line-height:1.16;margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.oxs .ox-proof .dna-workflow .dna-card-copy p{font-size:.72rem;line-height:1.3;margin:3px 0 0}
+.dna-workflow .dna-card-heading .dna-tag{margin:0;align-self:auto;color:var(--stage-ink);border-color:var(--stage-edge);font-size:.57rem;padding:2px 5px;line-height:1.2}
+.dna-workflow .dna-note{color:var(--stage-ink)!important;font-size:.67rem!important;line-height:1.3;margin-top:4px}
+.dna-card-wave{position:absolute;z-index:-1;right:0;top:4px;width:53%;height:68px;pointer-events:none;color:var(--stage);opacity:.52}
+.oxs .ox-proof .dna-workflow .dna-expand{min-height:44px;display:grid;grid-template-columns:18px minmax(0,1fr) 13px;gap:7px;padding:6px 9px;border-radius:8px;border-color:var(--stage-edge);color:var(--dna-text);background:linear-gradient(110deg,color-mix(in srgb,var(--stage) 22%,var(--dna-panel)),color-mix(in srgb,var(--stage) 7%,var(--dna-panel)));box-shadow:inset 0 1px 0 rgba(var(--stage-rgb),.18);font-size:.79rem;line-height:1.2}
+.dna-workflow .dna-expand .dna-toggle-mark,.dna-workflow .dna-expand .dna-chevron{color:var(--stage-ink);font-size:1.15rem;line-height:1;text-align:center}
+.dna-expand-label{min-width:0;overflow-wrap:anywhere}
+.oxs .ox-proof .dna-workflow .dna-body{gap:8px;border-color:var(--stage-edge);padding-top:8px}
+.dna-instruction{display:grid;gap:3px;padding:8px;border-left:2px solid var(--stage-edge);border-radius:6px;background:color-mix(in srgb,var(--stage) 8%,var(--dna-panel));font-size:.75rem;line-height:1.4;color:var(--dna-sub)}
+.dna-instruction strong{color:var(--stage-ink);font-size:.72rem}
+.oxs .ox-proof .dna-instruction p{margin:0;font-size:inherit;line-height:inherit}
+.oxs .ox-proof .dna-workflow .dna-body .dna-next{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;width:100%;border:1px solid var(--stage-edge);border-radius:8px;padding:8px 10px;background:color-mix(in srgb,var(--stage) 9%,var(--dna-panel));color:var(--dna-text);font-size:.76rem;text-align:left}
+.oxs .ox-proof .dna-workflow :is(.dna-shortcut,.dna-expand,.dna-next):focus-visible{outline:2px solid var(--stage-ink);outline-offset:2px}
+@media(max-width:360px){.oxs .ox-proof .dna-workflow .dna-card{padding:7px}.dna-workflow .dna-step{grid-template-columns:18px minmax(0,1fr);gap:5px}.dna-workflow .dna-index{width:18px;height:18px;font-size:.57rem}.dna-workflow .dna-step:not(:last-of-type)::before{left:8px;top:30px}.oxs .ox-proof .dna-workflow .dna-card-heading{grid-template-columns:29px minmax(0,1fr);gap:6px}.dna-workflow .dna-step-icon{width:29px;height:29px}.dna-workflow .dna-step-icon svg{width:18px;height:18px}}
+@media(min-width:900px){.oxs .ox-proof .dna-workflow .dna-card{padding:11px}.dna-workflow .dna-step{grid-template-columns:27px minmax(0,1fr);gap:9px}.dna-workflow .dna-index{width:27px;height:27px}.dna-workflow .dna-step:not(:last-of-type)::before{left:13px;top:39px}.oxs .ox-proof .dna-workflow .dna-card-heading{grid-template-columns:38px minmax(0,1fr)}.dna-workflow .dna-step-icon{width:38px;height:38px}}
+.oxs[data-studio-theme=light] .dna-workflow [data-step]{--stage-ink:color-mix(in srgb,var(--stage) 24%,var(--dna-text));--stage-edge:color-mix(in srgb,var(--stage) 36%,var(--dna-edge))}
