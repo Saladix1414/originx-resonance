@@ -17,6 +17,7 @@ const stubs={
   'react/jsx-runtime':{jsx:element,jsxs:element,Fragment:Symbol('fragment')},
   './model':{frequencies}, './audio':{readToneWave:()=>{}},
   './neon.css':{}, './neon-library':{NeonLibrary:catalog},
+  './signature-visualizer':{SignatureVisualizer:()=>null}, './personalization-model':{visualizerFor:()=>null},
 };
 runInNewContext(compiled,{exports,require:id=>{if(!(id in stubs))throw Error(`Unexpected import ${id}`);return stubs[id]},localStorage:{getItem:()=>null,setItem:()=>{}},window:{}});
 function nodes(node){if(Array.isArray(node))return node.flatMap(nodes);if(!node||typeof node!=='object'||!node.props)return [];return [node,...nodes(node.props.children)];}

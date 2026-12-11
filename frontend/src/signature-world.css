@@ -1,0 +1,18 @@
+/* Signature Worlds: scoped to the new room, no global overrides. */
+.oxw-scene{position:relative;isolation:isolate;min-width:0;overflow:hidden;border-radius:12px;background:#171127}
+.oxw-scene .oxw-art{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:inherit;image-rendering:auto}
+.oxw-scene[data-world="analog-pixel"] .oxw-art{image-rendering:pixelated}
+.oxw-hotspot{position:absolute;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;cursor:pointer}
+.oxw-hotspot span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#171127e8;color:#fff4df;border:1px solid #eac9ff;font:700 14px system-ui;box-shadow:0 0 10px #e9a6fd70}
+.oxw-hotspot[aria-pressed=false] span{opacity:.55}
+.oxw-hotspot:focus-visible{outline:2px solid white;outline-offset:-3px}
+.oxw-window{left:68%;top:7%;width:20%;height:27%}
+.oxw-lamp{left:13%;top:40%;width:16%;height:30%}
+.oxw-monitor{left:36%;top:43%;width:28%;height:24%}
+.oxw-wave,.oxw-weather{animation:oxw-breathe 3s ease-in-out infinite}
+.oxw-rain{animation:oxw-fall .9s linear infinite}
+.oxw-bot{animation:oxw-bob 2s ease-in-out infinite}
+@keyframes oxw-breathe{50%{opacity:.55}}
+@keyframes oxw-fall{from{transform:translate(4px,-12px)}to{transform:translate(0,0)}}
+@keyframes oxw-bob{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.oxw-scene *{animation:none!important}}

@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {themePreviewAllowed,resolveThemePreview,displayedCosmetic} from '../src/theme-preview-model.ts';
+import {initial,signatureThemes} from '../src/model.ts';
+import {equippedTheme,THEME_ITEM_ID,THEME_CATEGORY} from '../src/theme-model.ts';
+import {purchaseStatus} from '../src/lounge-model.ts';
+const local='http://127.0.0.1:3011/?theme-preview=1';
+test('preview requires Vite dev, local host and explicit query opt-in',()=>{assert.equal(themePreviewAllowed(true,local),true);assert.equal(themePreviewAllowed(true,'http://localhost:3011/?theme-preview=1'),true);for(const url of [local.replace('127.0.0.1','example.org'),local.replace('=1','=0'),'http://127.0.0.1:3011/','bad'])assert.equal(themePreviewAllowed(true,url),false)});
+test('production cannot activate preview even on loopback',()=>{assert.equal(themePreviewAllowed(false,local),false);assert.equal(displayedCosmetic('original','celestial-pearl',false),'original')});
+test('only three signature themes can be previewed',()=>{for(const t of signatureThemes)assert.equal(resolveThemePreview(t.theme),t.theme);for(const x of [null,undefined,'green-phosphor','original','__proto__',{}])assert.equal(resolveThemePreview(x),null)});
+test('preview overrides presentation without changing ownership, RC, XP or gates',()=>{const now=Date.UTC(2026,11,10),p={...initial(now),credits:60,xp:60};const before=JSON.stringify(p);const gear={};for(const t of signatureThemes){assert.equal(displayedCosmetic(equippedTheme(gear,p.owned),t.theme,true),t.theme);assert.equal(purchaseStatus(p,t.id,now),'locked');assert.equal(equippedTheme(gear,p.owned),'original')}assert.equal(JSON.stringify(p),before);assert.deepEqual(gear,{})});
+test('exit restores equipped original or acquired green cosmetic',()=>{const gear={[THEME_CATEGORY]:THEME_ITEM_ID};const own=[THEME_ITEM_ID];const equipped=equippedTheme(gear,own);assert.equal(displayedCosmetic(equipped,'astral-noir',true),'astral-noir');assert.equal(displayedCosmetic(equipped,null,true),'green-phosphor');assert.equal(displayedCosmetic('original',null,true),'original')});
+test('preview uses separate memory state and no storage in UI or model',()=>{for(const name of ['theme-preview.tsx','theme-preview-model.ts'])assert.doesNotMatch(readFileSync(new URL('../src/'+name,import.meta.url),'utf8'),/localStorage|sessionStorage|setItem|buy\(/);const app=readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8');assert.match(app,/themePreviewAllowed\(import\.meta\.env\.DEV/);assert.match(app,/useState<PreviewTheme\|null>\(null\)/)});

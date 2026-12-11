@@ -4,11 +4,11 @@ import type {Frequency} from './model';
 import {listings,titleOf,quote} from './market-model';
 import {LOVELACE,vesting,royalty,formatAda,poolProfiles,type FinanceTab} from './finance-model';
 import './neon-finance.css';
-type Props={locale:Locale;theme:Theme;setLocale:(v:Locale)=>void;setTheme:(v:Theme)=>void;go:(p:NeonPage)=>void;selected:Frequency;playing:boolean;toggle:()=>void;credits:number};
+type Props={initialTab?:FinanceTab;locale:Locale;theme:Theme;setLocale:(v:Locale)=>void;setTheme:(v:Theme)=>void;go:(p:NeonPage)=>void;selected:Frequency;playing:boolean;toggle:()=>void;credits:number};
 const glyph=['⌂','♫','≋','◇','▥','▣'];
-export function NeonFinance({locale,theme,setLocale,setTheme,go,selected,playing,toggle,credits}:Props){
+export function NeonFinance({initialTab="campaigns",locale,theme,setLocale,setTheme,go,selected,playing,toggle,credits}:Props){
  const es=locale!=='en',tr=(en:string,spa:string)=>es?spa:en,ada=(n:number)=>formatAda(n,es);
- const [tab,setTab]=useState<FinanceTab>('campaigns'),[amount,setAmount]=useState(600),[duration,setDuration]=useState(60),[elapsed,setElapsed]=useState(15),[claimed,setClaimed]=useState(0),[workId,setWorkId]=useState(listings[0].id),[sales,setSales]=useState(5),[profile,setProfile]=useState<string>(poolProfiles[0].id);
+ const [tab,setTab]=useState<FinanceTab>(initialTab),[amount,setAmount]=useState(600),[duration,setDuration]=useState(60),[elapsed,setElapsed]=useState(15),[claimed,setClaimed]=useState(0),[workId,setWorkId]=useState(listings[0].id),[sales,setSales]=useState(5),[profile,setProfile]=useState<string>(poolProfiles[0].id);
  const v=vesting({principal:amount*LOVELACE,duration,elapsed,claimed:claimed*LOVELACE});
  const work=listings.find(l=>l.id===workId)??listings[0],r=royalty(quote(work).total,sales);
  const tabs:{id:FinanceTab;icon:string;label:string}[]=[{id:'campaigns',icon:'◷',label:tr('Campaigns','Campañas')},{id:'royalties',icon:'♫',label:tr('Royalties','Regalías')},{id:'stake',icon:'◇',label:'Stake Hub'}];

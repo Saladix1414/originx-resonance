@@ -1,0 +1,62 @@
+[
+  {
+    "id": "kalimba-a4",
+    "path": "sounds/kalimba-a4.wav",
+    "kind": "one-shot",
+    "rootNote": "A4",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya/Mbira6_Normal_MainSpirit_A4_k1_vl3_rr2.wav",
+    "sourceBlob": "640928dd87d9daef984fdd69ece3f5fe2dca10ec",
+    "license": "CC0-1.0",
+    "author": "Versilian Community Sample Library"
+  },
+  {
+    "id": "kalimba-b3",
+    "path": "sounds/kalimba-b3.wav",
+    "kind": "one-shot",
+    "rootNote": "B3",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya/Mbira6_Normal_MainSpirit_B3_k3_vl3_rr2.wav",
+    "sourceBlob": "7a0763fc7415233947d71e1d75e36d370306fb63",
+    "license": "CC0-1.0",
+    "author": "Versilian Community Sample Library"
+  },
+  {
+    "id": "metal-c5",
+    "path": "sounds/metal-c5.wav",
+    "kind": "one-shot",
+    "rootNote": "C5",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_C5_01.wav",
+    "sourceBlob": "db079c70946137f543820b6a6ac023d0afaac47c",
+    "license": "CC0-1.0",
+    "author": "Versilian Community Sample Library"
+  },
+  {
+    "id": "metal-g5",
+    "path": "sounds/metal-g5.wav",
+    "kind": "one-shot",
+    "rootNote": "G5",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_G5_01.wav",
+    "sourceBlob": "dbaf80bc3975016095de3a611a202b581931311c",
+    "license": "CC0-1.0",
+    "author": "Versilian Community Sample Library"
+  },
+  {
+    "id": "triangle",
+    "path": "sounds/triangle.wav",
+    "kind": "one-shot",
+    "rootNote": null,
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Triangles/Legacy/1/triangle1_hit_pp.wav",
+    "sourceBlob": "5111c6dc9b70603cf944cec8201ef57b97210827",
+    "license": "CC0-1.0",
+    "author": "Versilian Community Sample Library"
+  },
+  {
+    "id": "shaker",
+    "path": "sounds/shaker.wav",
+    "kind": "one-shot",
+    "rootNote": null,
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Shaker%2C%20Large/LShaker_Hit_rr1_Mid.wav",
+    "sourceBlob": "f0ffc827c86a8a3d2566e0cb9a8b30eccb0aa04f",
+    "license": "CC0-1.0",
+    "author": "Versilian Community Sample Library"
+  }
+]

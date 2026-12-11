@@ -1,0 +1,12 @@
+import {useEffect,useRef} from 'react';
+import {readToneWave} from './audio';
+import {visualizerFor,signalAmplitude} from './personalization-model';
+import type {CosmeticTheme} from './theme-model';
+export function SignatureVisualizer({skin,playing}:{skin?:CosmeticTheme;playing:boolean}){
+ const ref=useRef<HTMLCanvasElement>(null);
+ useEffect(()=>{const c=ref.current,style=visualizerFor(skin);if(!c||!style)return;const g=c.getContext('2d');if(!g)return;let frame=0;const data=new Float32Array(512);const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const draw=()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return false;const d=Math.min(window.devicePixelRatio||1,2);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);const actual=playing&&readToneWave(data);const amp=(i:number,n:number)=>actual?signalAmplitude(data,i,n):0.07;const gradient=g.createLinearGradient(0,0,w,0);style.colors.forEach((color,i)=>gradient.addColorStop(i/2,color));g.strokeStyle=gradient;g.fillStyle=gradient;g.lineWidth=1.7;g.lineCap='round';g.shadowColor=style.colors[1];g.shadowBlur=4;
+ if(style.kind==='pixel'){const n=44,step=w/n;for(let i=0;i<n;i++){const height=Math.max(1,Math.round(amp(i,n)*h/9));for(let k=0;k<height;k++){g.fillRect(i*step+1,h/2-(k+1)*4,Math.max(1,step-2),3);g.fillRect(i*step+1,h/2+k*4,Math.max(1,step-2),3)}}}else if(style.kind==='lotus'){for(let layer=0;layer<3;layer++){g.beginPath();for(let i=0;i<=100;i++){const x=i*w/100,env=Math.sin(Math.PI*i/100),y=h/2+(layer-1)*h*.11+Math.sin(i*.21+layer*1.6)*env*h*(.10+amp(i,101)*.25);if(i===0)g.moveTo(x,y);else g.lineTo(x,y)}g.stroke()}}else{for(let layer=0;layer<3;layer++){g.beginPath();for(let i=0;i<=100;i++){const a=i*Math.PI*2/100,mod=1+amp(i,101)*.23;const x=w/2+Math.cos(a)*w*(.27+layer*.045)*mod,y=h/2+Math.sin(a)*h*(.17+layer*.075)*mod;if(i===0)g.moveTo(x,y);else g.lineTo(x,y)}g.closePath();g.stroke()}}return true;};
+ const tick=()=>{if(draw()&&playing&&!reduced.matches)frame=requestAnimationFrame(tick)};const restart=()=>{cancelAnimationFrame(frame);tick()};const observer=new ResizeObserver(restart);observer.observe(c);reduced.addEventListener('change',restart);restart();return()=>{cancelAnimationFrame(frame);observer.disconnect();reduced.removeEventListener('change',restart)}},[skin,playing]);
+ return <canvas className="neon-spectrum ox-signature-visualizer" ref={ref} aria-hidden="true"/>;
+}
