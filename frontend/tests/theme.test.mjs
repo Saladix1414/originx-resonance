@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {items,initial,buy} from '../src/model.ts';
+import {toggleEquipment} from '../src/lounge-model.ts';
+import {equippedTheme,THEME_ITEM_ID,THEME_CATEGORY,EQUIPMENT_KEY,loadEquipment,saveEquipment} from '../src/theme-model.ts';
+const gear={[THEME_CATEGORY]:THEME_ITEM_ID};const owned=[THEME_ITEM_ID];
+const store=()=>{const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}};
+test('default and unknown equipment are original',()=>{assert.equal(equippedTheme({},[]),'original');assert.equal(equippedTheme(null,owned),'original')});
+test('unowned theme cannot be activated',()=>assert.equal(equippedTheme(gear,[]),'original'));
+test('owned theme needs explicit equip',()=>{assert.equal(equippedTheme({},owned),'original');assert.equal(equippedTheme(toggleEquipment({},THEME_ITEM_ID,owned),owned),'green-phosphor')});
+test('unequip restores original without deleting ownership',()=>{assert.equal(equippedTheme(toggleEquipment(gear,THEME_ITEM_ID,owned),owned),'original');assert.deepEqual(owned,[THEME_ITEM_ID])});
+test('other cosmetics do not change theme',()=>assert.equal(equippedTheme({[items[0].category]:items[0].id},[items[0].id]),'original'));
+test('existing equipment key round-trips all owned slots',()=>{const s=store(),o=[...owned,items[3].id],g={...gear,[items[3].category]:items[3].id};s.setItem(EQUIPMENT_KEY,JSON.stringify(g));assert.deepEqual(loadEquipment(s,o),g);saveEquipment(s,g,o);assert.deepEqual(loadEquipment(s,o),g)});
+test('invalid JSON and blocked storage fall back',()=>{const s=store();s.setItem(EQUIPMENT_KEY,'{');assert.deepEqual(loadEquipment(s,owned),{});assert.deepEqual(loadEquipment({getItem(){throw Error()}},owned),{});assert.doesNotThrow(()=>saveEquipment({setItem(){throw Error()}},gear,owned))});
+test('purchase and equip separate, no extra RC or XP spent',()=>{const t=Date.UTC(2026,11,10),p={...initial(t),credits:100,xp:50},q=buy(p,THEME_ITEM_ID,t);assert.equal(q.credits,0);assert.equal(q.xp,50);const snapshot=structuredClone(q);assert.equal(equippedTheme(toggleEquipment({},THEME_ITEM_ID,q.owned),q.owned),'green-phosphor');assert.deepEqual(q,snapshot)});

@@ -78,3 +78,7 @@ The active network is controlled by a single variable — `CARDANO_NETWORK` in [
 CARDANO_NETWORK=preview
 ```
 To target a different network, edit that one line to `preview`, `preprod`, or `mainnet` and re-run your component's `just` task. Public networks also require a [Demeter](https://demeter.run) API key for that network (`DEMETER_API_KEY`) — set it alongside `CARDANO_NETWORK` in `.env`.
+
+## Frontend — OriginX Resonance
+
+Run `just -f frontend/Justfile dev` and open http://127.0.0.1:3011. See [frontend/README.md](frontend/README.md).

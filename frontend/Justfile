@@ -1,0 +1,11 @@
+# Standalone frontend component. No blockchain credentials needed.
+_install:
+    @if [ ! -d node_modules ]; then npm ci --no-fund --no-audit; fi
+build: _install
+    npm run build
+test: _install
+    npm test
+dev: _install
+    npm run dev
+clean:
+    rm -rf dist node_modules

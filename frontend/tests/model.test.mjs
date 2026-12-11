@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial,activate,buy,refresh,seasonDay,DAY,COOLDOWN,categories,seasons,rarity,items,frequencies} from '../src/model.ts';
+const t=Date.UTC(2026,11,10,12);
+test('library has only frequencies and types',()=>{assert.equal(frequencies.length,11);assert.equal(new Set(frequencies.map(x=>x.hz)).size,11);});
+test('seven categories, eight seasonal collections',()=>{assert.equal(categories.length,7);assert.equal(seasons.length,8);assert.deepEqual(rarity.map(x=>x.day),[1,10,20,35,50]);});
+test('five activations followed by cooldown',()=>{let p=initial(t);for(let i=0;i<5;i++)p=activate(p,t);assert.equal(p.count,5);assert.equal(p.credits,50);assert.equal(p.readyAt,t+COOLDOWN);assert.equal(activate(p,t),p);assert.equal(activate(p,t+COOLDOWN).count,6);});
+test('25 daily maximum and exact credits',()=>{let p=initial(t);for(let n=0;n<30;n++)p=activate(p,t+Math.floor(n/5)*COOLDOWN);assert.equal(p.count,25);assert.equal(p.credits,250);assert.equal(p.xp,250);});
+test('UTC reset preserves credits and cooldown',()=>{const p={...initial(t),count:25,credits:250,readyAt:t+DAY+500};const q=refresh(p,t+DAY);assert.equal(q.count,0);assert.equal(q.credits,250);assert.equal(activate(q,t+DAY),q);});
+test('season lasts 60 days and purchases respect gates',()=>{const p={...initial(t),credits:10000};const x=items.find(i=>i.day===50);assert.equal(buy(p,x.id,t),p);const q=buy(p,x.id,t+49*DAY);assert.equal(q.credits,10000-x.cost);assert.equal(buy(q,x.id,t+49*DAY),q);assert.equal(seasonDay(p,t+60*DAY),61);assert.equal(buy(p,x.id,t+60*DAY),p);});

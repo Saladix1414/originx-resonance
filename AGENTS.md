@@ -103,3 +103,7 @@ Then run `/cardano-context` to persist Cardano directives into this project. (Ot
 - **`blueprint/plutus.json` is a build artifact**, not source. It won't exist until an on-chain build has run; regenerate it with `just build` rather than editing it by hand.
 - **Keep the interface contract intact.** If you add or swap a component, make it read/write the same `blueprint/` and `.env` keys — that's what keeps the stack composable without per-pair glue.
 - **Don't add a top-level `dev` target** or make one component import another's source. Cross-component coupling belongs in the contract, not the code.
+
+## Frontend component
+
+`frontend/` is standalone (React, TypeScript, Vite). Its Justfile exposes build, test, clean and dev. Root aggregates build/test/clean only. Keep demo financial and ad flows explicitly labeled. No direct imports from other components or private keys.

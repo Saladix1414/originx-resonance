@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {filterLibrary} from '../src/library-model.ts';
+const names=f=>f.hz===963?'Resonancia divina':f.hz===432?'Armonía':f.name;
+const find=(q='',f='All',fav=[])=>filterLibrary(q,f,fav,names).map(x=>x.hz);
+test('catalog keeps all 11 pure frequencies',()=>assert.equal(find().length,11));
+test('filter partitions the 9 Solfeggio and 2 Tuning entries',()=>{assert.equal(find('','Solfeggio').length,9);assert.deepEqual(find('','Tuning'),[432,440]);});
+test('search accepts frequency and localized name',()=>{assert.deepEqual(find('963 Hz'),[963]);assert.deepEqual(find('armonia'),[432]);assert.deepEqual(find('resonancia divina'),[963]);});
+test('search accepts English or Spanish frequency types',()=>{assert.deepEqual(find('afinacion'),[432,440]);assert.equal(find('solfeo').length,9);});
+test('favorites are filtered without adding unknown frequencies',()=>assert.deepEqual(find('','Favorites',[852,174,999]),[174,852]));
+test('filters and search compose and handle empty results',()=>{assert.deepEqual(find('432','Solfeggio'),[]);assert.deepEqual(find('963','Favorites',[963]),[963]);assert.deepEqual(find('no match'),[]);});

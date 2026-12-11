@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {initial,items,DAY,COOLDOWN} from '../src/model.ts';
+import {signalStatus,demoSignal,purchaseStatus,redeem,cleanEquipment,toggleEquipment,level} from '../src/lounge-model.ts';
+const t=Date.UTC(2026,11,10,12);
+test('one optional demo activation grants 10 RC and XP',()=>{const p=demoSignal(initial(t),t);assert.equal(p.count,1);assert.equal(p.credits,10);assert.equal(p.xp,10)});
+test('five signals enforce 30 minute cooldown',()=>{let p=initial(t);for(let i=0;i<5;i++)p=demoSignal(p,t);assert.equal(p.readyAt,t+COOLDOWN);assert.equal(signalStatus(p,t).filled,5);assert.equal(signalStatus(p,t).batch,1);assert.strictEqual(demoSignal(p,t+1),p);assert.equal(signalStatus(p,t+COOLDOWN).batch,2)});
+test('daily maximum 25 signals 250 RC',()=>{let p=initial(t);for(let j=0;j<5;j++)for(let i=0;i<5;i++)p=demoSignal(p,t+j*COOLDOWN);assert.equal(p.count,25);assert.equal(p.credits,250);assert.equal(signalStatus(p,t+6*COOLDOWN).ready,false);assert.equal(demoSignal(p,t+6*COOLDOWN).count,25)});
+test('UTC reset preserves credits and XP',()=>{const p=demoSignal(initial(t),t);assert.equal(signalStatus(p,t+DAY).count,0);const n=demoSignal(p,t+DAY);assert.equal(n.count,1);assert.equal(n.credits,20);assert.equal(n.xp,20)});
+test('rarities unlock only on exact season day',()=>{const p={...initial(t),credits:20000};for(const i of items.filter(x=>x.day>1)){assert.equal(purchaseStatus(p,i.id,t+(i.day-2)*DAY),'locked');assert.equal(purchaseStatus(p,i.id,t+(i.day-1)*DAY),'ready')}});
+test('season closes after day 60',()=>{const p={...initial(t),credits:20000};assert.equal(purchaseStatus(p,items[0].id,t+59*DAY),'ready');assert.equal(purchaseStatus(p,items[0].id,t+60*DAY),'ended');assert.strictEqual(redeem(p,items[0].id,t+60*DAY),p)});
+test('purchase preserves XP and cannot repeat',()=>{const i=items[1],p={...initial(t),credits:i.cost,xp:42};const q=redeem(p,i.id,t);assert.equal(q.credits,0);assert.equal(q.xp,42);assert.equal(purchaseStatus(q,i.id,t),'owned');assert.strictEqual(redeem(q,i.id,t),q)});
+test('insufficient credits block redemption',()=>{const i=items[1],p=initial(t);assert.equal(purchaseStatus(p,i.id,t),'funds');assert.strictEqual(redeem(p,i.id,t),p)});
+test('equipment only accepts owned cosmetics and toggles',()=>{const i=items[1];assert.deepEqual(toggleEquipment({},i.id,[]),{});const g=toggleEquipment({},i.id,[i.id]);assert.equal(g[i.category],i.id);assert.deepEqual(cleanEquipment(g,[]),{});assert.deepEqual(toggleEquipment(g,i.id,[i.id]),{})});
+test('progression levels at defined thresholds',()=>{assert.deepEqual([0,499,500,1500,3500,7500].map(level),['Analog','Analog','Digital','Cyber','Quantum','Master'])});

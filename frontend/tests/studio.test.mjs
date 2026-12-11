@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initialProject,normalizeProject,audible,stepSeconds,stepEvents,wavBytes,sounds} from '../src/studio-model.ts';
+test('default project has four independent 16-step tracks',()=>{const p=initialProject();assert.equal(p.tracks.length,4);assert.ok(p.tracks.every(t=>t.steps.length===16));p.tracks[0].steps[0]=false;assert.equal(p.tracks[3].steps[0],true);assert.equal(sounds.length,10)});
+test('project validation recovers malformed saved data',()=>{const p=normalizeProject({bpm:999,master:-1,tracks:[{sound:'invalid',hz:0,steps:[true],level:4,pan:-9}]});assert.equal(p.bpm,180);assert.equal(p.master,0);assert.equal(p.tracks[0].sound,'tone');assert.equal(p.tracks[0].hz,432);assert.equal(p.tracks[0].steps.length,16);assert.equal(p.tracks[0].level,1);assert.equal(p.tracks[0].pan,-1)});
+test('saved project survives JSON round trip',()=>{const p=initialProject();p.name='Aurora';p.tracks[1].solo=true;assert.deepEqual(normalizeProject(JSON.parse(JSON.stringify(p))),p)});
+test('mute excludes a track from scheduled events',()=>{const p=initialProject();p.tracks[0].mute=true;assert.equal(audible(p,0),false);assert.ok(!stepEvents(p,0).includes(p.tracks[0]))});
+test('solo isolates a track; mute takes priority',()=>{const p=initialProject();p.tracks[1].solo=true;assert.deepEqual(stepEvents(p,0),[p.tracks[1]]);p.tracks[1].mute=true;assert.deepEqual(stepEvents(p,0),[])});
+test('tempo maps to sixteenth notes',()=>{assert.equal(stepSeconds(120),.125);assert.equal(stepSeconds(60),.25)});
+test('zero-level tracks do not schedule events',()=>{const p=initialProject();p.tracks[0].level=0;assert.ok(!stepEvents(p,0).includes(p.tracks[0]))});
+test('WAV is valid interleaved stereo PCM16 with clipping',()=>{const b=wavBytes([Float32Array.of(-2,.5),Float32Array.of(2,0)],44100),v=new DataView(b);assert.equal(Buffer.from(b).subarray(0,4).toString(),'RIFF');assert.equal(v.getUint16(22,true),2);assert.equal(v.getUint32(24,true),44100);assert.equal(v.getUint32(40,true),8);assert.equal(v.getInt16(44,true),-32768);assert.equal(v.getInt16(46,true),32767);assert.equal(v.getInt16(48,true),16383)});
