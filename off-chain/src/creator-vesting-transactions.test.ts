@@ -1,0 +1,20 @@
+import { describe, expect, it, vi } from "vitest";
+import { vestingScriptAddress } from "@contracts-library/meshjs";
+import { assertCampaignNetwork, assertCampaignPayer, fetchCampaignUtxo } from "./creator-vesting-transactions.js";
+import type { CreatorCampaignTerms } from "./creator-vesting.js";
+const terms: CreatorCampaignTerms={creatorKeyHash:"ab".repeat(28),sponsorKeyHash:"cd".repeat(28),principalLovelace:20_000_000n,startTime:1000,endTime:5000,recoveryTime:9000};
+const cbor="d87986d87981581c"+terms.creatorKeyHash+"d87981581c"+terms.sponsorKeyHash+"81d8798340401a01312d001903e8191388192328";
+const ref={txHash:"12".repeat(32),outputIndex:0};
+const utxo={input:ref,output:{address:vestingScriptAddress(0),amount:[{unit:"lovelace",quantity:"20000000"}],plutusData:cbor}};
+const provider=(magic:unknown)=>({get:vi.fn(async()=>({network_magic:magic}))}) as any;
+const fetcher=(values:unknown[])=>({fetchAddressUTxOs:vi.fn(async()=>values)}) as any;
+describe("Creator vesting transaction boundary",()=>{
+  it("accepts Preprod only after genesis magic check",async()=>{const p=provider(1); await expect(assertCampaignNetwork({provider:p,network:"preprod",mode:"preprod"})).resolves.toBeUndefined(); expect(p.get).toHaveBeenCalledWith("genesis");});
+  it("rejects Preview config and Mainnet",async()=>{for(const network of ["preview","mainnet"] as const) await expect(assertCampaignNetwork({provider:provider(1),network,mode:"preprod"})).rejects.toThrow();});
+  it("fails closed for mismatched or missing genesis",async()=>{for(const magic of [0,2,undefined,null]) await expect(assertCampaignNetwork({provider:provider(magic),network:"preprod",mode:"preprod"})).rejects.toThrow();});
+  it("requires actual Yaci provider and custom clock for devnet",async()=>{await expect(assertCampaignNetwork({provider:provider(1),network:"preview",mode:"devnet"})).rejects.toThrow();});
+  it("rejects non-testnet payer and invalid credentials",()=>{expect(()=>assertCampaignPayer("addr1bad",terms.creatorKeyHash)).toThrow();expect(()=>assertCampaignPayer("addr_test1vqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqd9tg5t",terms.creatorKeyHash)).toThrow();});
+  it("reads the exact campaign reference rather than the first UTxO",async()=>{const p=fetcher([{...utxo,input:{...ref,outputIndex:1}},utxo]);expect(await fetchCampaignUtxo(p,terms,ref)).toEqual(utxo);expect(p.fetchAddressUTxOs).toHaveBeenCalledWith(vestingScriptAddress(0));});
+  it("rejects missing, duplicate and invalid refs",async()=>{await expect(fetchCampaignUtxo(fetcher([]),terms,ref)).rejects.toThrow();await expect(fetchCampaignUtxo(fetcher([utxo,utxo]),terms,ref)).rejects.toThrow();await expect(fetchCampaignUtxo(fetcher([utxo]),terms,{...ref,outputIndex:-1})).rejects.toThrow();});
+  it("rejects a datum from different campaign terms even at the same ref",async()=>{await expect(fetchCampaignUtxo(fetcher([utxo]),{...terms,endTime:6000},ref)).rejects.toThrow();});
+});

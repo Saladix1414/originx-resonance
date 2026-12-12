@@ -11,3 +11,4 @@ export * from "./contract.js";
 export * from "./settings.js";
 export * from "./creator-vesting.js";
 export * from "./creator-vesting-spend.js";
+export * from "./creator-vesting-transactions.js";
