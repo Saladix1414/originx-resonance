@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+const address='addr_test1'+'q'.repeat(56);
+const script='addr_test1'+'z'.repeat(56);
+const snapshot={network:0,changeAddress:'60'+'ab'.repeat(28),utxos:['820102']};
+const good={txHash:'ab'.repeat(32)};
+import {fundingAction,validateRecord,assertFundingSession,assembleFunding} from './finance-funding-session.mjs';
+const terms={creatorKeyHash:'ab'.repeat(28),sponsorKeyHash:'ab'.repeat(28),principalLovelace:'10000000',startTime:2000,endTime:3000,recoveryTime:4000};
+const rec={txHash:good.txHash,outputIndex:0,terms,scriptAddress:script};
+const entry={rawAddress:snapshot.changeAddress,summary:{...rec,changeAddress:address,sponsorKeyHash:terms.sponsorKeyHash},expires:1800};
+const fresh={rawAddress:snapshot.changeAddress,changeAddress:address,sponsorKeyHash:terms.sponsorKeyHash,tip:1000,now:1200};
+test('only strict review and witness assembly requests are accepted',()=>{assert.equal(fundingAction({action:'review',snapshot,txHash:rec.txHash}),'review');assert.equal(fundingAction({action:'assemble',snapshot,txHash:rec.txHash,witness:'a100'}),'assemble');for(const r of [{action:'review',snapshot,txHash:'bad'},{action:'assemble',snapshot,txHash:rec.txHash,witness:'bad'},{action:'review',snapshot,txHash:rec.txHash,tx:'84'}])assert.throws(()=>fundingAction(r));});
+test('requires exact self-funded bounded observation terms',()=>{assert.equal(validateRecord(rec).principalLovelace,10_000_000n);for(const r of [{...rec,outputIndex:-1},{...rec,terms:{...terms,creatorKeyHash:'cd'.repeat(28)}},{...rec,terms:{...terms,principalLovelace:'10000001'}},{...rec,terms:{...terms,recoveryTime:2000}}])assert.throws(()=>validateRecord(r));});
+test('expires a draft and rejects account or chain-clock changes',()=>{assert.doesNotThrow(()=>assertFundingSession(entry,fresh));for(const f of [{now:1800},{tip:2000},{rawAddress:'other'},{changeAddress:script},{sponsorKeyHash:'cd'.repeat(28)}])assert.throws(()=>assertFundingSession(entry,{...fresh,...f}));assert.throws(()=>assertFundingSession(undefined,fresh));});
+test('rejects external beneficiary and excess live capital even when draft exists',()=>{for(const change of [{creatorKeyHash:'cd'.repeat(28)},{principalLovelace:'10000001'}])assert.throws(()=>assertFundingSession({...entry,summary:{...entry.summary,terms:{...terms,...change}}},fresh));});
+test('assembles via existing SDK object without submission',async()=>{let seen;const built={txHash:rec.txHash,missing:[],signedTx:'8400',async addWitnesses(w){seen=w},submit(){assert.fail('must not submit')}};assert.equal(await assembleFunding({...entry,built},'a100'),'8400');assert.equal(seen,'a100');});
+test('rejects missing or invalid witnesses and a different hash',async()=>{for(const built of [{txHash:rec.txHash,missing:['key'],signedTx:'8400'},{txHash:'cd'.repeat(32),missing:[],signedTx:'8400'},{txHash:rec.txHash,missing:[],signedTx:undefined}])await assert.rejects(()=>assembleFunding({...entry,built:{...built,async addWitnesses(){}}},'a100'));await assert.rejects(()=>assembleFunding({...entry,built:{async addWitnesses(){throw Error('invalid witness')}}},'a100'));});
