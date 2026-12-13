@@ -1,0 +1,23 @@
+.ox31-scene{position:relative;isolation:isolate}
+.oxl .ox31-scene .ox31-zone{position:absolute;background:transparent;border:0;box-shadow:none;min-height:0;padding:0;cursor:pointer;border-radius:8px}
+.ox31-zone.window{inset:6% 54% 61% 4%}
+.ox31-zone.light{inset:40% 71% 30% 9%}
+.ox31-zone.monitor{inset:35% 34% 33% 36%}
+.ox31-zone.shelf{inset:4% 4% 66% 54%}
+.oxl .ox31-zone:is(:focus-visible,:hover){outline:2px solid #69f7ff;background:#76eeee1c}
+.ox31-star{pointer-events:none;position:absolute;top:7%;left:11%;font-size:clamp(24px,7vw,48px);color:#fff5b5;text-shadow:0 0 9px #ffb14a,0 0 18px #ff68de;animation:ox31-pulse 3s ease-in-out infinite alternate}
+@keyframes ox31-pulse{to{transform:scale(.82);opacity:.73}}
+@media(prefers-reduced-motion:reduce){.ox31-star{animation:none}}
+.ox31-gift{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ox31-gift small,.ox31-tools label,.ox31-tools small{display:block;margin:5px 0}
+.ox31-tools{display:grid;gap:12px;margin-top:14px}
+.ox31-tools summary{cursor:pointer;padding:8px 0}
+.ox31-tools input,.ox31-tools progress{width:100%;display:block;accent-color:#db68ce;margin-top:6px}
+.oxl .ox31-tools button,.oxl .ox31-gift button{background:#8860c71a;color:inherit;border:1px solid #9770cd;border-radius:12px;min-height:44px;padding:8px 10px;margin:2px}
+.oxl .ox31-tools .ox31-goal{text-align:left;padding:12px}
+.oxl .ox31-jump{width:100%;min-height:46px}
+.oxl .oxl-room-controls button{font-size:clamp(10px,3vw,14px);padding-inline:1px;min-width:0;min-height:44px}
+.oxl .oxl-rarity{display:flex;flex-wrap:wrap}
+.oxl .oxl-rarity>span{flex:1 1 85px}
+#ox-ad-panel{scroll-margin-bottom:135px}
+@media(max-width:350px){.oxl .oxm-brand{gap:4px;font-size:12px}.oxl .oxm-brand small{letter-spacing:.04em;font-size:8px}.oxl .oxm-brand img{width:26px;height:26px}}

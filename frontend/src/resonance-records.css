@@ -1,0 +1,20 @@
+.ox34-tabs,.ox34-find,.ox34-list article,.ox34-list article>button:first-child,.ox34-bar>div{display:flex;align-items:center;gap:8px;min-width:0}
+.ox34-tabs,.ox34-find{margin-bottom:12px}
+.ox34-tabs button,.ox34-find input,.ox34-find button,.ox34-list article{background:var(--n-panel,#211a3d);color:inherit;border:1px solid var(--n-line,#9062bb);border-radius:14px;padding:9px;min-width:0}
+.ox34-tabs button,.ox34-find input,.ox34-list article>button:first-child,.ox34-bar strong,.ox34-bar input{flex:1;min-width:0}
+.ox34-tabs button,.ox34-find button,.ox34-list button,.ox34-bar button{min-height:42px;min-width:36px;cursor:pointer;font:inherit;font-size:14px}
+.ox34-tabs [aria-pressed=true],.ox34-find [aria-pressed=true],.ox34-list article[data-current=true]{background:#51326a;color:#fff;border-color:#ff96de;box-shadow:inset 0 0 22px #da5ab929}
+.ox34-list{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:9px 0}
+.ox34-list article{padding:6px;gap:2px}
+.ox34-list button,.ox34-bar button{background:transparent;color:inherit;border:0;padding:2px}
+.ox34-list span{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.ox34-list small{display:block;opacity:.8;font-size:11px;margin-top:3px}
+.ox34-list img{width:clamp(40px,12vw,62px);aspect-ratio:1;object-fit:cover;border-radius:10px}
+.ox34-list i{color:var(--n-cyan,#52defb);font-style:normal}
+.ox34-list article>button:last-child{font-size:22px;color:var(--n-accent,#dc68bc)}
+.ox34-bar{position:sticky;top:0;z-index:9;background:#161435;color:#faf7ff;border:1px solid #ab76d0;border-radius:14px;padding:3px 10px 6px;margin:5px 0 10px;font:14px system-ui;box-shadow:0 5px 16px #05021b44}
+.ox34-bar strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ox34-bar input{width:0;accent-color:#61f6e0;height:22px;margin:0}
+.ox34-bar .ox34-vol{flex:0 1 21%;accent-color:#fa86d4}
+.ox34-mini{position:fixed;top:8px;right:8px;width:min(350px,calc(100vw - 16px));box-sizing:border-box;z-index:90}
+.oxm-bottom .ox34-bar{margin:0 auto;width:min(100%,660px);box-sizing:border-box}

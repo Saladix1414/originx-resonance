@@ -1,0 +1,33 @@
+.oxs .s36mode,.pro36 .s36line,.s36transport{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:9px 0}
+.oxs .s36mode,.oxs .pro36{max-width:840px;margin:10px auto}
+.oxs .s36mode button{flex:1;font-size:14px;padding:12px 4px}
+.oxs .s36mode button[aria-pressed=true],.oxs .pro36 button[aria-pressed=true]{background:#442653;color:#ffb6f9;border-color:#ed78eb}
+.oxs .pro36{font-size:13px;line-height:1.4;padding:12px}
+.pro36 b,.pro36 [role=status]{color:var(--cyan)}
+.pro36 p{font-size:12px;color:var(--sub);margin:8px 0}
+.oxs .pro36 button,.oxs .pro36 select,.oxs .pro36 input{min-height:39px;padding:6px 5px;touch-action:manipulation}
+.pro36 .s36line>*{min-width:0;flex:1;overflow-wrap:anywhere}
+.pro36 .s36line label>*{width:100%;display:block}
+.pro36 details{border:1px solid var(--line);border-radius:10px;padding:5px 9px;margin:10px 0}
+.pro36 summary{padding:7px 0;color:var(--accent);cursor:pointer;font-weight:700}
+.pro36 .s36transport{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px;border-radius:11px;box-shadow:0 4px 14px #05061c40}
+.oxs .pro36 .s36go{background:linear-gradient(100deg,#9cffd3,#47deff);font-weight:800;color:#0c1a30;padding:9px 12px}
+.s36tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+.oxs .s36tracks button{text-align:left;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s36tracks span{display:flex;gap:1px;margin:6px 0 2px}
+.s36tracks i{height:6px;flex:1;background:var(--line)}
+.s36tracks i.lit{background:var(--cyan)}
+.s36tracks i.now{background:var(--accent)}
+.s36list{max-height:42dvh;overflow:auto;overscroll-behavior:contain}
+.s36list .s36line button:not(:nth-child(2)){flex:0 0 40px}
+.pro36 button small{display:block;font-size:10px}
+.pro36 .s36roll{overflow-x:auto;padding-bottom:6px;scrollbar-color:var(--accent) var(--bg)}
+.s36roll>div{display:grid;grid-template-columns:54px repeat(16,minmax(34px,1fr));gap:3px;min-width:646px;align-items:center;text-align:center;margin:3px 0}
+.oxs .s36roll button{padding:0;border-radius:5px;background:var(--soft);border:1px solid transparent}
+.oxs .s36roll button:nth-child(4n+2){border-left:2px solid var(--line)}
+.oxs .s36roll .s36key{position:sticky;left:0;background:#30204f;color:white;z-index:1;box-shadow:3px 0 4px #0e0b28}
+.oxs .s36roll .s36key small{color:#c7bae4}
+.oxs .s36roll button.tail{background:#345273}
+.oxs .pro36 .s36roll button[aria-pressed=true]{background:#66e0eb;color:#193157}
+.oxs .pro36 .s36roll button.now{border:2px solid var(--accent)}
+@media(max-width:600px){.s36tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.oxs .pro36{font-size:12px;padding:8px}}

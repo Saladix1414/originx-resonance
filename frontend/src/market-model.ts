@@ -2,12 +2,12 @@ import type {Project,SoundId} from './studio-model';
 export type Genre='spiritual'|'ambient'|'arcade';
 export type Listing={id:string;en:string;es:string;genre:Genre;price:number;cover:string;bpm:number;hz:number;voices:SoundId[]};
 export const listings:Listing[]=[
- {id:'divine',en:'Divine Resonance — Soundscape',es:'Resonancia divina — Paisaje sonoro',genre:'spiritual',price:100,cover:'market-divine.webp',bpm:72,hz:963,voices:['pad','tone','pluck']},
- {id:'neon',en:'Neon Transmission',es:'Transmisión neón',genre:'arcade',price:75,cover:'market-neon.webp',bpm:128,hz:432,voices:['arcade','bass','kick','hat']},
- {id:'midnight',en:'Midnight Atmosphere',es:'Atmósfera nocturna',genre:'ambient',price:50,cover:'market-midnight.webp',bpm:70,hz:432,voices:['pad','rain','pluck']},
- {id:'aurora',en:'Aurora Bloom',es:'Aurora radiante',genre:'spiritual',price:65,cover:'market-aurora.webp',bpm:84,hz:528,voices:['tone','pad','pluck']},
- {id:'dream',en:'Dreamwave',es:'Onda de ensueño',genre:'ambient',price:55,cover:'market-dream.webp',bpm:76,hz:639,voices:['pad','bass','rain']},
- {id:'pixel',en:'Pixel Stardust',es:'Polvo estelar pixel',genre:'arcade',price:85,cover:'market-pixel.webp',bpm:140,hz:440,voices:['coin','arcade','kick','hat']},
+ {id:'divine',en:'Divine Resonance — Soundscape',es:'Resonancia divina — Paisaje sonoro',genre:'spiritual',price:18,cover:'market-divine.webp',bpm:72,hz:963,voices:['pad','tone','pluck']},
+ {id:'neon',en:'Neon Transmission',es:'Transmisión neón',genre:'arcade',price:15,cover:'market-neon.webp',bpm:128,hz:432,voices:['arcade','bass','kick','hat']},
+ {id:'midnight',en:'Midnight Atmosphere',es:'Atmósfera nocturna',genre:'ambient',price:8,cover:'market-midnight.webp',bpm:70,hz:432,voices:['pad','rain','pluck']},
+ {id:'aurora',en:'Aurora Bloom',es:'Aurora radiante',genre:'spiritual',price:12,cover:'market-aurora.webp',bpm:84,hz:528,voices:['tone','pad','pluck']},
+ {id:'dream',en:'Dreamwave',es:'Onda de ensueño',genre:'ambient',price:10,cover:'market-dream.webp',bpm:76,hz:639,voices:['pad','bass','rain']},
+ {id:'pixel',en:'Pixel Stardust',es:'Polvo estelar pixel',genre:'arcade',price:16,cover:'market-pixel.webp',bpm:140,hz:440,voices:['coin','arcade','kick','hat']},
 ];
 export type Filter='all'|'saved'|Genre;
 export type Sort='featured'|'low'|'high';

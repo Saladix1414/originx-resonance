@@ -13,3 +13,5 @@ test('royalty rounding and zero sales',()=>{assert.deepEqual(royalty(19,3),{gros
 test('royalties reject overflow and fractional inputs',()=>{assert.throws(()=>royalty(Number.MAX_SAFE_INTEGER,2),RangeError);assert.throws(()=>royalty(100,1.5),RangeError);assert.throws(()=>royalty(100,-1),RangeError)});
 test('ADA localization',()=>{assert.equal(formatAda(1500000,false),'1.50 ADA');assert.equal(formatAda(1500000,true),'1,50 ADA')});
 test('pool previews are unique profiles without addresses or returns',()=>{assert.equal(new Set(poolProfiles.map(p=>p.id)).size,3);assert.ok(poolProfiles.every(p=>!('address' in p)&&!('apy' in p)&&p.es&&p.en))});
+
+test('default 12 demo sales use shared 18 ADA catalog price and exact 95/5 split',()=>{const q=quote(listings.find(l=>l.id==='divine'));assert.deepEqual(royalty(q.total,12),{gross:216_000_000,creator:205_200_000,fee:10_800_000})});

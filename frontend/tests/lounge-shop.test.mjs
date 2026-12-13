@@ -6,8 +6,8 @@ const t=Date.UTC(2026,11,10), p={...initial(t),credits:20000};const get=(over={}
 test('seven categories and stable item IDs',()=>{assert.deepEqual(get().map(e=>e.item.id),items.map(i=>i.id));assert.equal(new Set(get().map(e=>e.item.category)).size,7);assert.equal(categories.length,7)});
 test('bilingual accent-insensitive search',()=>{assert.equal(get({query:'fosforo'})[0].item.id,items[1].id);assert.equal(get({query:'rainy'})[0].item.id,items[0].id)});
 test('category and rarity intersect',()=>{assert.equal(get({category:categories[3],tier:'Rare'}).length,1);assert.equal(get({category:categories[3],tier:'Mythic'}).length,0)});
-test('available status follows time and funds',()=>{assert.equal(get({filter:'ready'}).length,2);assert.equal(get({filter:'ready'},initial(t)).length,0);assert.equal(get({filter:'ready'},p,t+49*DAY).length,10)});
-test('locked status tracks day 10',()=>{assert.equal(get({filter:'locked'},p,t+8*DAY).length,8);assert.equal(get({filter:'locked'},p,t+9*DAY).length,5)});
-test('inventory shows only redeemed items',()=>{const q=redeem(p,items[1].id,t);assert.deepEqual(get({inventory:true,filter:'locked'},q).map(e=>e.item.id),[items[1].id]);assert.equal(get({filter:'owned'},q).length,1)});
-test('expired season still displays existing inventory',()=>{const q=redeem(p,items[1].id,t);assert.equal(get({filter:'ready'},q,t+60*DAY).length,0);assert.equal(get({inventory:true},q,t+60*DAY).length,1)});
+test('available status follows time and funds',()=>{assert.equal(get({filter:'ready'},p,t+DAY).length,2);assert.equal(get({filter:'ready'},initial(t),t+DAY).length,0);assert.equal(get({filter:'ready'},p,t+49*DAY).length,10)});
+test('locked status tracks day 7',()=>{assert.equal(get({filter:'locked'},p,t+5*DAY).length,8);assert.equal(get({filter:'locked'},p,t+6*DAY).length,5)});
+test('inventory shows only redeemed items',()=>{const q=redeem(p,items[1].id,t+DAY);assert.deepEqual(get({inventory:true,filter:'locked'},q).map(e=>e.item.id),[items[1].id]);assert.equal(get({filter:'owned'},q).length,1)});
+test('expired season still displays existing inventory',()=>{const q=redeem(p,items[1].id,t+DAY);assert.equal(get({filter:'ready'},q,t+60*DAY).length,0);assert.equal(get({inventory:true},q,t+60*DAY).length,1)});
 test('all rarity colors represented',()=>assert.equal(Object.keys(rarityColors).length,5));

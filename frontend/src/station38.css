@@ -1,0 +1,27 @@
+.oxs {color-scheme:dark}
+.oxs .choose38{display:block;min-width:0;max-width:100%}
+.oxs .choose38>button{position:relative;width:100%;text-align:left;padding-right:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:linear-gradient(120deg,var(--soft),var(--bg));border-color:var(--line);color:var(--ink)}
+.oxs .choose38>button:after{content:"⌄";position:absolute;right:7px;color:var(--cyan)}
+.oxs .oxs-track-info .choose38{flex:1;font-size:11px}
+.oxs .oxs-track-info .choose38:last-child{flex:0 1 86px}
+.oxs dialog.sheet38{box-sizing:border-box;width:min(92vw,440px);max-width:94vw;padding:0;margin:auto;background:var(--bg);color:var(--ink);border:1px solid var(--accent);border-radius:20px;box-shadow:0 12px 60px #060420ab;font:14px system-ui}
+.oxs dialog.sheet38::backdrop{background:#05021bbe;backdrop-filter:blur(5px)}
+.oxs dialog.sheet38>div{padding:15px;background:linear-gradient(150deg,var(--soft),var(--bg) 60%)}
+.oxs .heading38{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:var(--cyan)}
+.oxs .sheet38 input{width:100%;margin-bottom:10px;box-sizing:border-box}
+.oxs .sheet38 .list38{max-height:52dvh;overflow:auto;overscroll-behavior:contain;display:grid;gap:6px;scrollbar-color:var(--accent) var(--bg)}
+.oxs .sheet38 .list38 button{width:100%;min-height:44px;text-align:left;padding:9px 12px;background:var(--soft);color:var(--ink);font:inherit}
+.oxs .sheet38 .list38 button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--bg)}
+.oxs .sheet38 .list38 button[aria-pressed=true]:after{content:"✓";float:right;color:var(--cyan)}
+.oxs .rack38{border:1px solid var(--line);background:linear-gradient(120deg,var(--soft),var(--bg));padding:10px;border-radius:14px;margin:10px 0}
+.oxs .rack38 .move38{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:5px;margin:7px 0}
+.oxs .move38>button{color:var(--cyan);font-size:20px}
+.oxs .rack38 .s36line{margin:5px 0}
+.oxs .rack38 .action38{color:var(--accent);border-color:var(--accent);font-weight:bold}
+.oxs .pro36 .s36tracks i{border-radius:2px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.oxs .pro36 .s36tracks i.lit{background:var(--cyan);box-shadow:none}
+.oxs .pro36 .s36tracks i.now{background:var(--accent);box-shadow:0 0 7px var(--accent)}
+.oxs .pro36 .s36roll .s36key{background:var(--soft);color:var(--cyan)}
+.oxs .pro36 .s36roll .s36key small{color:var(--sub)}
+.oxs .pro36 .s36roll button[aria-pressed=true]{background:var(--cyan);color:var(--bg)}
+.oxs .pro36 .s36roll button.now{border-color:var(--accent)}
