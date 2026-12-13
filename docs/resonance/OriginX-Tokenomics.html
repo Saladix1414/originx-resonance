@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OriginX · Tokenomics</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top right,#36195a,transparent 50%),#0c0b21;color:#f6f0ff;margin:0 auto;max-width:1000px;padding:28px 16px;font:16px/1.5 system-ui}small,footer{color:#c5b6dd}h1{font-size:clamp(30px,5vw,54px);line-height:1.1;margin:16px 0}b,h3,output{color:#7cf5e3}section{background:#191531;border:1px solid #574379;border-radius:20px;padding:18px;margin:18px 0}h2{margin:0 0 7px;color:#ffadf1;font-size:22px}div{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}label,article{font-size:14px;color:#d7cbe7}input,button,article{background:#292049;color:white;border:1px solid #675588;padding:10px;border-radius:12px;font:inherit}input{display:block;width:100%;margin:5px 0 15px}input[type=range]{accent-color:#e38bfd;padding:0}button{cursor:pointer}output{display:block;font-weight:bold;font-size:21px;overflow-wrap:anywhere}article{min-width:0;font-size:14px}table{width:100%;text-align:left;border-collapse:collapse}td,th{border-bottom:1px solid #463562;padding:9px 2px;font-size:14px}td:last-child{color:#91f1e1}aside{display:flex;border-radius:6px;overflow:hidden;margin-top:15px;height:10px;background:#fb8cec}aside:before{content:"";width:95%;background:#69ecd8}p{margin:10px 0 16px}footer{margin-top:16px}
+</style>
+<b>ORIGINX　/　RESONANCE　·　P42</b><h1>Economía de la plataforma</h1>
+<p>Simulador de escenarios. Las ventas y los costos son supuestos editables. La demo usa Preprod. No hay emisión ni venta de un token propio en este modelo.</p>
+<form id="model"><section><h2>01　Licencias musicales</h2><p>Probá distintos volúmenes de ventas. Todas las cantidades monetarias se expresan en ADA.</p>
+<div><label>Ventas por mes<input id="qty" type="number" min="0" max="1000000" value="100" required></label><label>Precio por licencia<input id="price" type="number" min="0" max="100000" value="15" step="0.000001" required></label><label>Costos fijos al mes<input id="fixed" type="number" min="0" value="150" step="0.01" required></label><label>Costo por operación<input id="cost" type="number" min="0" value="0.15" step="0.000001" required></label></div>
+<aside></aside><p><b>95 % para creadores</b>　·　<span style="color:#fb8cec">5 % para OriginX</span></p>
+<div id="results" aria-live="polite"></div><p id="explain"></p>
+<small>Comisión por venta redondeada hacia abajo en lovelace. Resultado = comisiones menos costos fijos y variables. Ingresá las comisiones de red asumidas por OriginX dentro del costo por operación. No incluye impuestos, devoluciones ni publicidad.</small></section>
+<section><h2>02　Hash Lounge</h2><p>Una activación simulada entrega 10 RC y 10 XP. Se permiten hasta cinco lotes diarios de cinco activaciones, con 30 minutos de espera entre lotes.</p>
+<label>Activaciones diarias <b id="daily"></b><input type="range" id="ads" min="0" max="25" value="10"></label>
+<label>Días activos desde el inicio <b id="nd"></b><input type="range" id="days" min="1" max="60" value="60"></label>
+<div><article>Saldo con regalo de 50 RC<output id="balance"></output></article><article>Experiencia<output id="xp"></output></article></div>
+<table><thead><tr><th>Rareza</th><th>RC</th><th>Día mínimo</th><th>Alcance</th></tr></thead><tbody id="tiers"></tbody></table>
+<p>Se evalúa cada compra por separado, sin gastos anteriores. Los RC son puntos cosméticos locales. No se transfieren ni se convierten a ADA.</p></section>
+<button type="reset">Restaurar ejemplo</button></form><footer>OriginX Resonance · Modelo 1.0 · Fuentes del prototipo en frontend/src/market-model.ts y model.ts.</footer>
+<script>
+const el=id=>document.getElementById(id),val=id=>+el(id).value,fmt=x=>x.toLocaleString('es-AR',{maximumFractionDigits:6})
+function render(){
+ const n=val('qty'),p=Math.round(val('price')*1e6),fee=Math.floor(p/20),margin=fee-Math.round(val('cost')*1e6),f=Math.round(val('fixed')*1e6)
+ const ok=el('model').checkValidity()
+ el('results').innerHTML=ok?['Volumen mensual','Creadores','OriginX bruto','Resultado mensual'].map((name,i)=>'<article>'+name+'<output>'+fmt([p*n,(p-fee)*n,fee*n,margin*n-f][i]/1e6)+'</output></article>').join(''):'Revisá los campos numéricos.'
+ el('explain').textContent=!ok?'':margin>0?'Para cubrir costos se requieren '+fmt(Math.ceil(f/margin))+' licencias al mes. Aporte por venta de '+fmt(margin/1e6)+' ADA.':margin===0&&f===0?'Resultado cero a cualquier volumen.':'Las ventas adicionales no generan margen positivo.'
+ const a=val('ads'),d=val('days'),earned=10*a*d
+ el('daily').textContent=a;el('nd').textContent=d;el('balance').textContent=fmt(earned+50)+' RC';el('xp').textContent=fmt(earned)+' XP'
+ el('tiers').innerHTML=[2,7,30,40,50].map((day,i)=>{const price=250*day,t=Math.max(day,Math.ceil((price-50)/(10*a)));return '<tr><td>'+['Común','Raro','Épico','Legendario','Mítico'][i]+'</td><td>'+fmt(price)+'</td><td>'+day+'</td><td>'+(t<=d?'Día '+t:t<=60?'Faltan '+(t-d)+' d':'Fuera de temporada')+'</td></tr>'}).join('')
+}
+el('model').oninput=render;el('model').onreset=()=>setTimeout(render);el('model').onsubmit=e=>e.preventDefault();render()
+</script></html>
