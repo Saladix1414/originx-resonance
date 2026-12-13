@@ -1,6 +1,7 @@
 /* OriginX P34 */
 /// <reference types="vite/client" />
 import {useEffect,useState} from 'react';
+import {Onboarding39} from './onboarding39';
 import {displayedCosmetic,themePreviewAllowed,resolveThemePreview,type PreviewTheme} from './theme-preview-model';
 import {ThemePreviewBar} from './theme-preview';
 import {createRoot} from 'react-dom/client';
@@ -46,5 +47,5 @@ if(page==='Market')return <NeonMarket locale={locale} theme={theme} setLocale={s
 if(page==='Finance')return <NeonFinance initialTab={financeEntry} locale={locale} theme={theme} setLocale={setLocale} setTheme={setTheme} go={go} selected={selected} playing={playing} toggle={()=>void toggleTone()} credits={progress.credits}/>;
 return <NeonLounge cosmetic={cosmetic} initialTab={loungeEntry} locale={locale} theme={theme} setLocale={setLocale} setTheme={setTheme} go={go} selected={selected} playing={playing} toggle={()=>void toggleTone()} progress={progress} now={now} update={setProgress} gear={gear} equip={equip} previewTheme={previewAllowed?startPreview:undefined}/>;}
 const modulePreview=page!=='Home'&&page!=='Library';
-return <>{modulePreview&&previewControl&&<div className="ox-module-preview">{previewControl}</div>}{renderPage()}{page!=='Market'&&page!=='Library'&&page!=='Studio'&&<RecordBar es={locale!=='en'} compact/>}{!modulePreview&&!signatureDashboard&&previewControl}</>;}
+return <><Onboarding39 page={page} go={go} locale={locale}/>{modulePreview&&previewControl&&<div className="ox-module-preview">{previewControl}</div>}{renderPage()}{page!=='Market'&&page!=='Library'&&page!=='Studio'&&<RecordBar es={locale!=='en'} compact/>}{!modulePreview&&!signatureDashboard&&previewControl}</>;}
 createRoot(document.getElementById('root')!).render(<App/>);
